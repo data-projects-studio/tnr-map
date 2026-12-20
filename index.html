@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Интерактивная карта истории ТНР</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="map.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="page-header">
+    <div>
+      <h1>Интерактивная карта истории ТНР</h1>
+      <p>1921–1944 гг.</p>
+    </div>
+    <button type="button" id="home" class="button">Вернуться к ТНР</button>
+  </header>
+  <main>
+    <section class="timeline" aria-label="Шкала времени">
+      <div class="timeline-date">
+        <output id="current-date" for="timeline-step" aria-live="polite"></output>
+        <div class="timeline-date-sizing" id="timeline-date-sizing" aria-hidden="true"></div>
+      </div>
+      <button type="button" id="previous-event" class="square" aria-label="Предыдущее событие">‹</button>
+      <div class="track">
+        <label for="timeline-step" class="sr-only">Дата события</label>
+        <input id="timeline-step" type="range" value="0" min="0" step="1">
+        <div class="track-labels" aria-hidden="true"><span>1921</span><span>1944</span></div>
+      </div>
+      <button type="button" id="next-event" class="square" aria-label="Следующее событие">›</button>
+    </section>
+    <div class="workspace">
+      <section id="map" class="map" aria-label="Карта ТНР">
+        <canvas id="map-canvas" tabindex="0" aria-label="Карта. Стрелки перемещают карту. Плюс и минус меняют масштаб."></canvas>
+        <div id="markers" class="markers"></div>
+        <div class="zoom" aria-label="Масштаб">
+          <button type="button" id="zoom-in" class="square" aria-label="Приблизить">+</button>
+          <button type="button" id="zoom-out" class="square" aria-label="Отдалить">−</button>
+        </div>
+        <section id="card" class="card" aria-labelledby="card-title" hidden></section>
+        <div id="osm-credit" class="attribution" hidden>
+          <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap</a>
+        </div>
+      </section>
+      <aside class="sidebar">
+        <section class="sidebar-section">
+          <h2>Слои карты</h2>
+          <div class="layers">
+            <label><input id="events-layer" type="checkbox" checked><span class="event-symbol"></span>События</label>
+            <label><input id="people-layer" type="checkbox" checked><span class="person-symbol"></span>Места рождения</label>
+            <label><input id="historic-layer" type="checkbox" checked>Историческая карта</label>
+            <div class="opacity-control">
+              <label for="opacity">Непрозрачность <output id="opacity-value" for="opacity">80%</output></label>
+              <input id="opacity" type="range" min="0" max="100" value="80">
+            </div>
+            <label><input id="modern-layer" type="checkbox">OpenStreetMap</label>
+            <p id="tile-status" class="source-caption" role="status" hidden></p>
+            <p class="source-caption">Историческая карта показывает границы середины 1930-х гг.</p>
+          </div>
+        </section>
+        <section class="sidebar-section">
+          <h2 id="event-heading">События</h2>
+          <ul id="event-list" class="entries"></ul>
+        </section>
+        <details class="sidebar-section">
+          <summary>Личности ТНР</summary>
+          <ul id="people-list" class="entries"></ul>
+        </details>
+      </aside>
+    </div>
+  </main>
+</body>
+</html>
+
