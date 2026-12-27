@@ -246,7 +246,12 @@ function showItem(item, origin) {
   }
   const note = item.note || (!item.point ? "В таблице указан только регион." : null);
   if (note) contents.push(element("p", note, "fine-print"));
-  if (item.references) contents.push(element("p", "Историографические ссылки · " + item.references, "fine-print"));
+  if (item.references) {
+    const source = element("details", null, "fine-print");
+    source.style.marginBlockStart = "8px";
+    source.append(element("summary", "Источник", "fine-print"), element("p", item.references));
+    contents.push(source);
+  }
   openCard(item.title, contents, origin, item.id);
 }
 
