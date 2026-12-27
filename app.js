@@ -246,7 +246,7 @@ function showItem(item, origin) {
   }
   const note = item.note || (!item.point ? "В таблице указан только регион." : null);
   if (note) contents.push(element("p", note, "fine-print"));
-  if (item.pages) contents.push(element("p", "Страницы учебника · " + item.pages, "fine-print"));
+  if (item.references) contents.push(element("p", "Историографические ссылки · " + item.references, "fine-print"));
   openCard(item.title, contents, origin, item.id);
 }
 
